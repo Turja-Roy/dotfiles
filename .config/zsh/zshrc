@@ -70,6 +70,7 @@ alias cp='nocorrect cp'       # no spelling correction on cp
 alias md='nocorrect mkdir' # no spelling correction on mkdir
 alias d='dirs -v'
 alias h=history
+alias cat='bat'
 # alias grep=egrep
 alias ls='eza --icons'
 alias ll='eza -l --icons'
@@ -117,8 +118,8 @@ alias glfstrack="git lfs track"
 alias lg="lazygit"
 
 # HPC Clusters
-alias utat3="ssh -XY txr7972@master.tier3-atlas.uta.edu"
-alias mountt3="sshfs -o ServerAliveInterval=15 'txr7972@master.tier3-atlas.uta.edu:/cluster/home/txr7972/raytrace/' ~/cluster_mount"
+alias utat3="ssh -XY txr7972@master2.tier3-atlas.uta.edu"
+alias mountt3="sshfs -o ServerAliveInterval=15 'txr7972@master2.tier3-atlas.uta.edu:/cluster/home/txr7972/raytrace/' ~/cluster_mount"
 alias umountt3="fusermount -uz ~/cluster_mount"
 alias ls6="ssh -XY roy@ls6.tacc.utexas.edu"
 alias mountls6="sshfs -o ServerAliveInterval=15 'roy@ls6.tacc.utexas.edu:' ~/cluster_mount"

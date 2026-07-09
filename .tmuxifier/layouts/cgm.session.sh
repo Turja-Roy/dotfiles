@@ -15,6 +15,10 @@ if initialize_session "CGM"; then
 	new_window "Nav"
 	run_cmd "y"
 
+    new_window "Logs"
+    run_cmd "cd /home/turja/Turja-Roy/Research/CGM-Spectra-Analysis/Reading/Logs"
+    run_cmd "nv logs.tex"
+
 	select_window 1
 fi
 

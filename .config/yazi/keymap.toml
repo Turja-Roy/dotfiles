@@ -88,7 +88,13 @@ keymap = [
 	{ on = "Z",         run = "plugin zoxide",               desc = "Jump to a directory via zoxide" },
     { on = "<A-d>",     run = '''shell 'dragon-drop -a -x "$@"' --confirm''',   desc = "Drag and drop" },
 
-	# Linemode
+    # Compression
+    { on = [ "<A-z>", "z" ], run = '''shell 'd="$(dirname "$1")" && cd "$d" && zip -r "$(basename "$1").zip" "$(basename "$1")"' --confirm''', desc = "Zip hovered" },
+    { on = [ "<A-z>", "t" ], run = '''shell 'd="$(dirname "$1")" && cd "$d" && tar -czf "$(basename "$1").tar.gz" "$(basename "$1")"' --confirm''', desc = "Tar.gz hovered" },
+    { on = [ "<A-z>", "7" ], run = '''shell 'd="$(dirname "$1")" && cd "$d" && 7z a "$(basename "$1").7z" "$(basename "$1")"' --confirm''', desc = "7z hovered" },
+    { on = [ "<A-z>", "Z" ], run = '''shell 'd="$(dirname "$1")" && cd "$d" && zip -r "archive.zip" "${@#$d/}"' --confirm''', desc = "Zip selected" },
+
+    # Linemode
 	{ on = [ "m", "s" ], run = "linemode size",        desc = "Linemode: size" },
 	{ on = [ "m", "p" ], run = "linemode permissions", desc = "Linemode: permissions" },
 	{ on = [ "m", "b" ], run = "linemode btime",       desc = "Linemode: btime" },

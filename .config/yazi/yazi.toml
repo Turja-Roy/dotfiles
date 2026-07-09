@@ -98,11 +98,17 @@ excel = [
 ppt = [
     { run = 'libreoffice --impress "$@"', orphan = true, desc = "LibreOffice Impress", for = "linux" },
 ]
+md = [
+    { run = 'nvim "$@"', desc = "nvim", block = true, for = "unix" },
+    { run = 'zennotes "$@"', orphan = true, desc = "Zennotes", for = "unix" },
+]
 
 [open]
 rules = [
 	# Folder
 	{ url = "*/", use = [ "edit", "open", "reveal" ] },
+    # Markdown
+    { url = "*.{md,markdown}", use = [ "md", "reveal" ] },
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
     # DJVU

@@ -30,77 +30,77 @@ ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [opener]
 edit = [
-	{ run = 'nvim "$@"', desc = "nvim", block = true, for = "unix" },
-	{ run = 'code %*',    orphan = true, desc = "code",           for = "windows" },
-	{ run = 'code -w %*', block = true,  desc = "code (block)",   for = "windows" },
+	{ run = 'nvim %s', desc = "nvim", block = true, for = "unix" },
+	{ run = 'code %s',    orphan = true, desc = "code",           for = "windows" },
+	{ run = 'code -w %s', block = true,  desc = "code (block)",   for = "windows" },
 ]
 pdff = [
-    { run = 'zathura "$@"', orphan = true, desc = "Zathura", for = "unix" },
-    { run = 'atril "$@"', orphan = true, desc = "Atril", for = "unix" },
-    { run = 'okular "$@"', orphan = true, desc = "Okular", for = "unix" },
-    { run = 'mupdf "$@"', orphan = true, desc = "MuPDF", for = "unix" },
-    { run = 'xournalpp "$@"', orphan = true, desc = "Xournalpp", for = "unix" },
+    { run = 'zathura %s', orphan = true, desc = "Zathura", for = "unix" },
+    { run = 'atril %s', orphan = true, desc = "Atril", for = "unix" },
+    { run = 'okular %s', orphan = true, desc = "Okular", for = "unix" },
+    { run = 'mupdf %s', orphan = true, desc = "MuPDF", for = "unix" },
+    { run = 'xournalpp %s', orphan = true, desc = "Xournalpp", for = "unix" },
 ]
 djvu = [
-    { run = 'zathura "$@"', orphan = true, desc = "Zathura", for = "unix" },
-    { run = 'atril "$@"', orphan = true, desc = "Atril", for = "unix" },
-    { run = 'okular "$@"', orphan = true, desc = "Okular", for = "unix" },
-    { run = 'mupdf "$@"', orphan = true, desc = "MuPDF", for = "unix" },
+    { run = 'zathura %s', orphan = true, desc = "Zathura", for = "unix" },
+    { run = 'atril %s', orphan = true, desc = "Atril", for = "unix" },
+    { run = 'okular %s', orphan = true, desc = "Okular", for = "unix" },
+    { run = 'mupdf %s', orphan = true, desc = "MuPDF", for = "unix" },
 ]
 html = [
-    { run = 'nvim "$@"',                    desc = "Open", for = "unix" },
-    { run = 'zen-browser "$@"',             desc = "Open", for = "unix" },
-    { run = 'brave "$@"',                   desc = "Open", for = "unix" },
-    { run = 'firefox "$@"',                 desc = "Open", for = "unix" },
-    { run = 'chromium "$@"',                desc = "Open", for = "unix" },
-    { run = 'torbrowser-launcher "$@"',     desc = "Open", for = "unix" },
+    { run = 'nvim %s',                    desc = "Open", for = "unix" },
+    { run = 'zen-browser %s',             desc = "Open", for = "unix" },
+    { run = 'brave %s',                   desc = "Open", for = "unix" },
+    { run = 'firefox %s',                 desc = "Open", for = "unix" },
+    { run = 'chromium %s',                desc = "Open", for = "unix" },
+    { run = 'torbrowser-launcher %s',     desc = "Open", for = "unix" },
 ]
 image = [
-    { run = 'sxiv -a "$@"', orphan = true,                desc = "Sxiv", for = "unix" },
-    { run = 'feh --scale-down --no-fehbg "$@"', orphan = true, desc = "Feh", for = "unix" },
-    { run = 'shotwell "$@"', orphan = true,               desc = "Shotwell", for = "unix" },
-    { run = 'krita "$@"', orphan = true,                  desc = "Krita", for = "unix" },
-    { run = 'gimp "$@"', orphan = true,                   desc = "Gimp", for = "unix" },
-    { run = 'inkscape "$@"', orphan = true,               desc = "Inkscape", for = "unix" },
-    { run = 'gwenview "$@"', orphan = true,               desc = "Gwenview", for = "unix" },
+    { run = 'sxiv -a %s', orphan = true,                desc = "Sxiv", for = "unix" },
+    { run = 'feh --scale-down --no-fehbg %s', orphan = true, desc = "Feh", for = "unix" },
+    { run = 'shotwell %s', orphan = true,               desc = "Shotwell", for = "unix" },
+    { run = 'krita %s', orphan = true,                  desc = "Krita", for = "unix" },
+    { run = 'gimp %s', orphan = true,                   desc = "Gimp", for = "unix" },
+    { run = 'inkscape %s', orphan = true,               desc = "Inkscape", for = "unix" },
+    { run = 'gwenview %s', orphan = true,               desc = "Gwenview", for = "unix" },
 ]
 open = [
-	{ run = 'xdg-open "$1"',                desc = "Open", for = "linux" },
-	{ run = 'open "$@"',                    desc = "Open", for = "macos" },
-	{ run = 'start "" "%1"', orphan = true, desc = "Open", for = "windows" },
-	{ run = 'termux-open "$1"',             desc = "Open", for = "android" },
+	{ run = 'xdg-open %s1',                desc = "Open", for = "linux" },
+	{ run = 'open %s',                    desc = "Open", for = "macos" },
+	{ run = 'start "" %s1', orphan = true, desc = "Open", for = "windows" },
+	{ run = 'termux-open %s1',             desc = "Open", for = "android" },
 ]
 reveal = [
-	{ run = 'xdg-open "$(dirname "$1")"',           desc = "Reveal", for = "linux" },
-	{ run = 'open -R "$1"',                         desc = "Reveal", for = "macos" },
-	{ run = 'explorer /select,"%1"', orphan = true, desc = "Reveal", for = "windows" },
-	{ run = 'termux-open "$(dirname "$1")"',        desc = "Reveal", for = "android" },
-	{ run = '''clear; exiftool "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
+	{ run = 'xdg-open %d1',           desc = "Reveal", for = "linux" },
+	{ run = 'open -R %s1',                         desc = "Reveal", for = "macos" },
+	{ run = 'explorer /select,%s1', orphan = true, desc = "Reveal", for = "windows" },
+	{ run = 'termux-open %d1',        desc = "Reveal", for = "android" },
+	{ run = '''clear; exiftool %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
 ]
 extract = [
-	{ run = 'ya pub extract --list "$@"', desc = "Extract here", for = "unix" },
-	{ run = 'ya pub extract --list %*',   desc = "Extract here", for = "windows" },
+	{ run = 'ya pub extract --list %s', desc = "Extract here", for = "unix" },
+	{ run = 'ya pub extract --list %s',   desc = "Extract here", for = "windows" },
 ]
 play = [
-	{ run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
-	{ run = 'mpv --force-window %*', orphan = true, for = "windows" },
-	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
+	{ run = 'mpv --force-window %s', orphan = true, for = "unix" },
+	{ run = 'mpv --force-window %s', orphan = true, for = "windows" },
+	{ run = '''mediainfo %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]
 xopp = [
-    { run = 'xournalpp "$@"', orphan = true,   desc = "Xournalpp", for = "linux" },
+    { run = 'xournalpp %s', orphan = true,   desc = "Xournalpp", for = "linux" },
 ]
 word = [
-    { run = 'libreoffice --writer "$@"', orphan = true, desc = "LibreOffice Writer", for = "linux" },
+    { run = 'libreoffice --writer %s', orphan = true, desc = "LibreOffice Writer", for = "linux" },
 ]
 excel = [
-    { run = 'libreoffice --calc "$@"', orphan = true, desc = "LibreOffice Calc", for = "linux" },
+    { run = 'libreoffice --calc %s', orphan = true, desc = "LibreOffice Calc", for = "linux" },
 ]
 ppt = [
-    { run = 'libreoffice --impress "$@"', orphan = true, desc = "LibreOffice Impress", for = "linux" },
+    { run = 'libreoffice --impress %s', orphan = true, desc = "LibreOffice Impress", for = "linux" },
 ]
 md = [
-    { run = 'nvim "$@"', desc = "nvim", block = true, for = "unix" },
-    { run = 'zennotes "$@"', orphan = true, desc = "Zennotes", for = "unix" },
+    { run = 'nvim %s', desc = "nvim", block = true, for = "unix" },
+    { run = 'zennotes %s', orphan = true, desc = "Zennotes", for = "unix" },
 ]
 
 [open]
@@ -232,10 +232,10 @@ previewers = [
 # ]
 prepend_previewers = [
     # Office Documents - text preview using pandoc via piper
-    { mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document", run = 'piper -- pandoc --to=plain "$1"' },
-    { mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", run = 'piper -- pandoc --to=plain "$1"' },
-    { mime = "application/vnd.openxmlformats-officedocument.presentationml.presentation", run = 'piper -- pandoc --to=plain "$1"' },
-    { url = "*.{docx,xlsx,pptx,odt,ods,odp}", run = 'piper -- pandoc --to=plain "$1"' },
+    { mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document", run = 'piper -- pandoc --to=plain %s1' },
+    { mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", run = 'piper -- pandoc --to=plain %s1' },
+    { mime = "application/vnd.openxmlformats-officedocument.presentationml.presentation", run = 'piper -- pandoc --to=plain %s1' },
+    { url = "*.{docx,xlsx,pptx,odt,ods,odp}", run = 'piper -- pandoc --to=plain %s1' },
 ]
 # prepend_previewers = [
 #     { mime = "application/openxmlformats-officedocument.*", run = "office" },

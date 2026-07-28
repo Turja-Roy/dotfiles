@@ -1,6 +1,12 @@
 set recolor-lightcolor "#1f1f1f"
 set recolor-darkcolor "#e1e1e1"
 
+set synctex true
+set synctex-editor-command "nvim --headless -c \"VimtexInverseSearch %l '%f'\""
+# Hide the green synctex forward-search box on reload (also hides / search highlight).
+# set highlight-color rgba(0,0,0,0)
+# set highlight-active-color rgba(0,0,0,0)
+
 set statusbar-h-padding 0
 set statusbar-v-padding 0
 set page-padding 1

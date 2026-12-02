@@ -33,11 +33,11 @@ hl.bind(mainMod .. " + V",                hl.dsp.exec_cmd("copyq toggle"))
 local screenshots = "$HOME/Pictures/Screenshots"
 local stamp       = "$(date +%Y-%m-%d-%H-%M-%S).png"
 
-hl.bind(mainMod .. " + SHIFT + S",        hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
-hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
-hl.bind(mainMod .. " + SHIFT + PRINT",    hl.dsp.exec_cmd("hyprshot -m output -o " .. screenshots .. " -f " .. stamp))
-hl.bind(mainMod .. " + PRINT",            hl.dsp.exec_cmd("hyprshot -m region -o " .. screenshots .. " -f " .. stamp))
-hl.bind(mainMod .. " + ALT + PRINT",      hl.dsp.exec_cmd("hyprshot -m window -o " .. screenshots .. " -f " .. stamp))
+hl.bind(mainMod .. " + SHIFT + S",        hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")) -- region, no freeze
+hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only")) -- region, freeze
+-- hl.bind(mainMod .. " + PRINT",            hl.dsp.exec_cmd("hyprshot -m region -o " .. screenshots .. " -f " .. stamp))
+hl.bind(mainMod .. " + PRINT",      hl.dsp.exec_cmd("hyprshot -m window -o " .. screenshots .. " -f " .. stamp))
+hl.bind(mainMod .. " + CTRL + PRINT",      hl.dsp.exec_cmd("hyprshot -m active -m output -o " .. screenshots .. " -f " .. stamp))
 
 -- Window behavior bindings
 hl.bind(mainMod .. " + Q",                hl.dsp.window.close())
@@ -58,7 +58,7 @@ local function opacity(active, inactive)
     end
 end
 
-hl.bind("CTRL + ALT + A", opacity(1.0, 0.5))
+hl.bind("CTRL + ALT + A", opacity(1.0, 0.4))
 hl.bind("CTRL + ALT + O", opacity(0.9, 0.8))
 hl.bind("CTRL + ALT + I", opacity(1.0, 1.0))
 
@@ -143,3 +143,32 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+
+-- Openbangla
+hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd("fcitx5-remote -t"))
+
+
+-- Move all windows to another workspace with mainMod + CTRL + [0-9]
+local function moveWindowsCurrentWorkspace(ws, f)
+	local cws = hl.get_active_workspace()
+	local windows = hl.get_windows({ workspace = cws })
+	table.sort(windows, function(a, b)
+		if a.at.y ~= b.at.y then
+			return a.at.y < b.at.y
+		end
+		return a.at.x < b.at.x
+	end)
+	for _, w in ipairs(windows) do
+		hl.dispatch( hl.dsp.window.move({ window = w, workspace = ws, follow = f }))
+	end
+end
+
+for i = 1, 10 do
+	hl.bind("SUPER+CTRL+" .. i%10, function()
+		moveWindowsCurrentWorkspace(i, true)
+	end)
+	hl.bind("SUPER+CTRL+SHIFT+" .. i%10, function()
+		moveWindowsCurrentWorkspace(i, false)
+	end)
+end

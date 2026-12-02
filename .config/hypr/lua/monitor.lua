@@ -30,14 +30,23 @@ hl.monitor({
 ---- WORKSPACES ----
 ----------------------
 
-hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1" })
-hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1" })
-hl.workspace_rule({ workspace = "3", monitor = "HDMI-A-1" })
-hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1" })
-hl.workspace_rule({ workspace = "5", monitor = "HDMI-A-1" })
+-- 1-5 live on HDMI-A-1. Hyprland ignores a persistent rule whose monitor is absent,
+-- so fall back to eDP-1 when it's unplugged, and re-apply the rules on hotplug.
+local external = hl.get_monitor("HDMI-A-1") and "HDMI-A-1" or "eDP-1"
 
-hl.workspace_rule({ workspace = "6", monitor = "eDP-1" })
-hl.workspace_rule({ workspace = "7", monitor = "eDP-1" })
-hl.workspace_rule({ workspace = "8", monitor = "eDP-1" })
-hl.workspace_rule({ workspace = "9", monitor = "eDP-1" })
-hl.workspace_rule({ workspace = "10", monitor = "eDP-1" })
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = external, persistent = true })
+end
+
+for i = 6, 10 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
+end
+
+local function on_hotplug(m)
+    if m.name == "HDMI-A-1" then
+        hl.exec_cmd("hyprctl reload")
+    end
+end
+
+hl.on("monitor.added", on_hotplug)
+hl.on("monitor.removed", on_hotplug)

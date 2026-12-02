@@ -71,7 +71,6 @@ hl.window_rule({
     size   = { "(monitor_w*0.5)", "(monitor_h*0.6)" },
 })
 
--- Note: original conf had a duplicate "windowrule-8" name for this rule.
 hl.window_rule({
     name  = "windowrule-9",
     match = { title = "(Pomodorolm)" },
@@ -79,6 +78,15 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = { "(monitor_w*0.125)", "(monitor_h*0.3)" },
+})
+
+hl.window_rule({
+    name  = "windowrule-10",
+    match = { title = "(Todoist)" },
+
+    float  = true,
+    center = true,
+    size   = { "(monitor_w*0.5)", "(monitor_h*0.7)" },
 })
 
 

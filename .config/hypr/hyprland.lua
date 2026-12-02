@@ -3,6 +3,7 @@
 ------------------
 
 require("lua/monitor")
+-- require("lua/monitor-mirror")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -50,3 +51,14 @@ require("lua/keybinds")
 -----------------
 ---- PLUGINS ----
 -----------------
+--
+--
+-- ------------
+-- --- Avro ---
+-- ------------
+--
+-- hl.env("XMODIFIERS", "@im=fcitx")
+
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

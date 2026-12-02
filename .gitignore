@@ -19,3 +19,13 @@
 .config/OpenTabletDriver/Logs/*
 *.log
 .local/bin/claude
+.local/bin/__pycache__/
+.config/copyq/.copyq_s
+.config/copyq/*.lock
+.config/copyq/*.bak
+.config/copyq/copyq-bak.conf
+.config/htop/htop_history
+.config/fcitx5/conf/cached_layouts
+.config/tmux/plugins/
+.tmux/plugins/tmux-agent-indicator/
+.config/todoist/

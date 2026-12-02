@@ -1,0 +1,21 @@
+[user]
+	name = Turja Roy
+	email = turja.roy@outlook.com
+[credential]
+	helper = libsecret
+[advice]
+	ignoredHook = false
+[http]
+	postBuffer = 524288000
+	version = HTTP/2
+[pull]
+	rebase = false
+[safe]
+	directory = /home/turja/cluster_mount/raytrace
+	directory = /home/turja/cluster_mount/FRP-Beam-Cleaning
+	directory = /home/turja/cluster_mount/CGM
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f

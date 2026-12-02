@@ -1,0 +1,4 @@
+FROM codeqwen:7b
+PARAMETER num_ctx   8192
+PARAMETER num_batch 384
+PARAMETER num_thread 12

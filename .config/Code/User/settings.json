@@ -1,0 +1,16 @@
+{
+    "workbench.colorTheme": "Copilot Theme",
+    "search.showLineNumbers": true,
+    "jupyter.askForKernelRestart": false,
+    "redhat.telemetry.enabled": false,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "editor.minimap.enabled": false,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "editor.inlineSuggest.edits.showCollapsed": true,
+    "chat.editing.confirmEditRequestRemoval": false,
+    "git.openRepositoryInParentFolders": "always",
+    "python.defaultInterpreterPath": "/My-Drive/Research/Stellar/vid_tutorial/work/.venv",
+    "notebook.lineNumbers": "on",
+    "vim.smartRelativeLine": true
+}

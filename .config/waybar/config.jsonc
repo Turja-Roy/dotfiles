@@ -6,7 +6,7 @@
     "spacing": 10, // Gaps between modules
     "modules-left": [ "hyprland/workspaces", "network", "custom/cava" ],
     "modules-center": [ "group/resources", "hyprland/window", "group/levels" ],
-    "modules-right": [ "custom/timer", "group/systray", "group/status", "clock", "custom/power" ],
+    "modules-right": [ "custom/todoist", "custom/timer", "group/systray", "group/status", "clock", "custom/power" ],
 
     // Module configurations
     "hyprland/workspaces": {
@@ -202,6 +202,17 @@
         "tooltip": true,
         "escape": true
     },
+    "custom/todoist": {
+        "exec": "~/.config/waybar/scripts/todoist.sh",
+        "return-type": "json",
+        "interval": 300,
+        "signal": 9,
+        "format": "{}",
+        "on-click": "flatpak run com.todoist.Todoist",
+        "on-click-right": "~/.config/waybar/scripts/todoist.sh refresh",
+        "tooltip": true
+    },
+
     "custom/power": {
         "format" : "⏻",
         "on-click": "wlogout"
@@ -213,7 +224,7 @@
         "return-type": "text",
         // "interval": 0.3,
         "on-click": "playerctl play-pause",
-        // "tooltip": false
+        "tooltip": false
     },
     "custom/updates": {
         "exec": "checkupdates 2>/dev/null | wc -l",

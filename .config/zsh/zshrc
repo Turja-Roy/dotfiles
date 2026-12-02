@@ -119,12 +119,23 @@ alias lg="lazygit"
 
 # HPC Clusters
 alias utat3="ssh -XY txr7972@master2.tier3-atlas.uta.edu"
-alias mountt3="sshfs -o ServerAliveInterval=15 'txr7972@master2.tier3-atlas.uta.edu:/net/nas-1-16/users/home2/txr7972/' ~/cluster_mount"
-alias umountt3="fusermount -uz ~/cluster_mount"
+alias mountt3="sshfs -o ServerAliveInterval=15 'txr7972@master2.tier3-atlas.uta.edu:/net/nas-1-16/users/home2/txr7972/' ~/cluster_mount/utat3"
+alias umountt3="fusermount -uz ~/cluster_mount/utat3"
+
 alias ls6="ssh -XY roy@ls6.tacc.utexas.edu"
-alias mountls6="sshfs -o ServerAliveInterval=15 'roy@ls6.tacc.utexas.edu:' ~/cluster_mount"
-alias mountls6_work="sshfs -o ServerAliveInterval=15 'roy@ls6.tacc.utexas.edu:/work/11170/roy/' ~/cluster_mount"
-alias umountls6="fusermount -uz ~/cluster_mount"
+alias mountls6="sshfs -o ServerAliveInterval=15 'roy@ls6.tacc.utexas.edu:' ~/cluster_mount/ls6/"
+alias mountls6_work="sshfs -o ServerAliveInterval=15 'roy@ls6.tacc.utexas.edu:/work/11170/roy/' ~/cluster_mount/ls6/"
+alias umountls6="fusermount -uz ~/cluster_mount/ls6"
+
+alias utahpc="ssh -XY royt@hpcr8o2rnp.uta.edu"
+alias mountutahpc="sshfs -o ServerAliveInterval=15 'royt@hpcr8o2rnp.uta.edu:/home/royt/' ~/cluster_mount/utahpc"
+alias umountutahpc="fusermount -uz ~/cluster_mount/utathpc"
+
+alias ospool="ssh -XY turja.roy@ap40.uw.osg-htc.org"
+alias mountosp="sshfs -o ServerAliveInterval=15 'turja.roy@ap40.uw.osg-htc.org:/home/turja.roy/' ~/cluster_mount/ospool"
+alias umountosp="fusermount -uz ~/cluster_mount/ospool"
+alias mountosp_data="sshfs -o ServerAliveInterval=15 'turja.roy@ap40.uw.osg-htc.org:/ospool/ap40/data/turja.roy/' ~/cluster_mount/ospool_data/"
+alias umountosp_data="fusermount -uz ~/cluster_mount/ospool_data"
 
 ### ---- PLUGINS & THEMES -----------------------------------
 source $ZSH/themes/powerlevel10k/powerlevel10k.zsh-theme

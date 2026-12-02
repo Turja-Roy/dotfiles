@@ -1,0 +1,43 @@
+#!/bin/python
+import subprocess, sys, time
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+URL = "https://pulse-vpn.uta.edu/full-tunnel"
+PID = "/run/openconnect-uta.pid"
+PROFILE = Path.home() / ".local/share/uta-vpn-profile"
+BRAVE = "/bin/brave"
+
+def get_dsid():
+    with sync_playwright() as p:
+        ctx = p.chromium.launch_persistent_context(
+            str(PROFILE), executable_path=BRAVE, headless=False,
+            chromium_sandbox=True)
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        page.goto(URL)
+        deadline = time.time() + 300
+        while time.time() < deadline:
+            u = urlparse(page.url)
+            names = [c["name"] for c in ctx.cookies()]
+            print(page.url, names)   # debug: delete once it works
+            done = (u.hostname == "pulse-vpn.uta.edu"
+                    and "login.cgi" not in u.path and "welcome.cgi" not in u.path)
+            if done:
+                for c in ctx.cookies("https://pulse-vpn.uta.edu"):
+                    if c["name"] == "DSID":
+                        ctx.close()
+                        return c["value"]
+            time.sleep(0.5)
+        ctx.close()
+        sys.exit("timed out waiting for login")
+
+if len(sys.argv) > 1 and sys.argv[1] == "down":
+    subprocess.run(["sudo", "kill", "-INT", Path(PID).read_text().strip()])
+    sys.exit()
+
+subprocess.run(["sudo", "-v"])
+dsid = get_dsid()
+subprocess.run(["sudo", "openconnect", "--protocol=nc", "--cookie-on-stdin",
+                "-b", f"--pid-file={PID}", URL],
+               input=f"DSID={dsid}".encode())

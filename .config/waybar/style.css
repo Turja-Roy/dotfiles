@@ -188,6 +188,24 @@ button:hover {
 }
 }
 
+#custom-todoist {
+    font-family: "Symbols Nerd Font", feather;
+    padding: 0 10px;
+    font-weight: bold;
+}
+#custom-todoist.overdue {
+    color: #f38ba8;
+}
+#custom-todoist.today {
+    color: #f9e2af;
+}
+#custom-todoist.clear {
+    color: #a6adc8;
+}
+#custom-todoist.error {
+    color: #6c7086;
+}
+
 #custom-power {
     background-color: transparent;
     color: #ff5250;
@@ -284,7 +302,7 @@ label:focus {
     color: #ffffff;
     /* border: 3px solid #ffffff; */
     border-radius: 15px;
-    /* padding: 3px 8px; */
+    padding: 0px 8px;
     /* font-size: 14px; */
 }
 
@@ -347,9 +365,11 @@ label:focus {
 }
 
 #systray {
-    background-color: transparent;
+    background-color: @color3;
+    /* background-color: transparent; */
     border-radius: 15px;
-    border: 3px solid #ffffff;
+    padding: 0 8px;
+    /* border: 3px solid #ffffff; */
 }
 
 #custom-updates {

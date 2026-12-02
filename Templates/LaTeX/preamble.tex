@@ -6,9 +6,9 @@
 \usepackage{enumerate,enumitem}
 \usepackage{framed}
 \usepackage{amsmath,amsfonts,amsthm,thmtools,amssymb,mathtools,commath}
-\usepackage{physics}
+\usepackage{physics2,siunitx}
 \usepackage{bm}
-\usepackage{tikz}
+\usepackage{tikz,pgfplots}
 \usetikzlibrary{mindmap}
 \usepackage{caption}
 \usepackage{xcolor}
@@ -77,6 +77,29 @@
     \begin{theorem}{#1}{}
         #2
     \end{theorem}
+}
+
+
+%%%%%%%%%%%
+%  Proof  %
+%%%%%%%%%%%
+\let\proof\relax\let\endproof\relax
+\newtcolorbox{proof}{
+    enhanced,
+    breakable,
+    colback=gray!5,
+    frame hidden,
+    boxrule=0pt,
+    sharp corners,
+    borderline west={1pt}{0pt}{black},
+    before upper={\textbf{Proof:}\par},
+}
+
+\NewDocumentCommand\Proof{+m}{%
+    \begin{proof}
+        #1
+        \qed
+    \end{proof}
 }
 
 

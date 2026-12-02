@@ -24,3 +24,5 @@ map K zoom in
 map J zoom out
 map i recolor
 map <C-p> print
+map B jumplist backward
+map F jumplist forward

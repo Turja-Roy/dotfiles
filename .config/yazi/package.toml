@@ -20,8 +20,8 @@ hash = "76ea4ff62db6ebe62e4653c2de95cbd"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "6f50636"
-hash = "270915fa8282a19908449530ff66f7e2"
+rev = "6229767"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[flavor.deps]]
 use = "PinThePenguinOne/sunset"

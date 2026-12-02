@@ -57,7 +57,7 @@ local function setup(_, options)
       ui.Span(current_separator_style.separator_head)
           :fg(config.color or style.main:bg()),
       ui.Span(" " .. mode .. " ")
-          :fg(th.which.mask:bg())
+          :fg(th.which.mask:bg() or "black")
           :bg(config.color or style.main:bg()),
     })
   end
@@ -157,7 +157,7 @@ local function setup(_, options)
     end
 
     local cha = hovered.cha
-    local time = (cha.mtime or 0) // 1
+    local time = cha.mtime and cha.mtime.unix // 1 or 0
 
     return ui.Span(os.date("%Y-%m-%d %H:%M", time) .. " " .. current_separator_style.separator_open_thin .. " ")
         :fg(th.which.separator_style:fg())
@@ -199,7 +199,7 @@ local function setup(_, options)
     local style = self:style()
     return ui.Line({
       ui.Span(string.format(" %2d/%-2d ", math.min(cursor + 1, length), length))
-          :fg(th.which.mask:bg())
+          :fg(th.which.mask:bg() or "black")
           :bg(config.color or style.main:bg()),
       ui.Span(current_separator_style.separator_tail):fg(config.color or style.main:bg()),
     })

@@ -145,15 +145,13 @@ micro_workers    = 10
 macro_workers    = 10
 bizarre_retry    = 3
 image_alloc      = 536870912  # 512MB
-image_bound      = [ 5000, 5000 ]
+image_bound      = [ 65535, 65535 ]
 suppress_preload = false
 
 [plugin]
 prepend_fetchers = [
-	# Mimetype
-	{ id = "mime", if = "!mime", run = "mime", url = "*", group = "fetcher", prio = "high" },
-    { id = "git", url = "*", run = "git", group = "fetcher" },
-    { id = "git", url = "*/", run = "git", group = "fetcher" },
+	{ url = "*", run = "git", group = "git" },
+	{ url = "*/", run = "git", group = "git" },
 ]
 spotters = [
 	{ url = "*/", run = "folder" },

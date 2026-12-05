@@ -3,6 +3,10 @@
 -------------------
 
 hl.on("hyprland.start", function()
+    -- Hide the NVIDIA dGPU from apps: probing it wakes it from sleep (~2.6 s per app open/close)
+    hl.env("__EGL_VENDOR_LIBRARY_FILENAMES", "/usr/share/glvnd/egl_vendor.d/50_mesa.json")
+    hl.env("VK_DRIVER_FILES", "/usr/share/vulkan/icd.d/radeon_icd.json")
+
     hl.exec_cmd("noctalia")
     -- hl.exec_cmd("swww-daemon")
     -- hl.exec_cmd("waybar")

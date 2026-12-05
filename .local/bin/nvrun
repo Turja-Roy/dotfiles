@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run a program on the NVIDIA dGPU.
+# Undoes the GPU-hiding env set in ~/.config/hypr/lua/autostart.lua, then uses prime-run.
+# Steam launch options: nvrun %command%
+exec env -u __EGL_VENDOR_LIBRARY_FILENAMES -u VK_DRIVER_FILES prime-run "$@"

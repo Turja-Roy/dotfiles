@@ -63,7 +63,7 @@ alias spm="sudo pacman"
 alias nv="nvim"
 alias snv="sudoedit"
 alias pacman="sudo pacman"
-alias nf="neofetch | lolcat"
+alias nf="fastfetch | lolcat"
 alias q="exit"
 alias mv='nocorrect mv'       # no spelling correction on mv
 alias cp='nocorrect cp'       # no spelling correction on cp
@@ -95,7 +95,6 @@ alias cdf='cd $(fd -t d | fzf)'
 alias xdg11='XDG_SESSION_TYPE=x11'
 alias g4init='. /opt/geant4/geant4-v11.3.2-install/share/Geant4/geant4make/geant4make.sh && xdg11'
 alias g4minit='. /opt/geant4/geant4-v11.3.2-mt-install/share/Geant4/geant4make/geant4make.sh && xdg11'
-alias ofoamimit='source /opt/OpenFOAM/OpenFOAM-13/etc/bashrc'
 alias otdinit='systemctl --user enable opentabletdriver.service --now && otd-gui &'
 alias syctl='systemctl --user'
 
@@ -165,3 +164,8 @@ export PATH=/home/turja/.opencode/bin:$PATH
 [[ ! -f ~/.config/zsh/p10k.zsh ]] || source ~/.config/zsh/p10k.zsh
 eval "$(zoxide init --cmd cd zsh)"
 eval "$(tmuxifier init -)"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/turja/.lmstudio/bin"
+# End of LM Studio CLI section
+

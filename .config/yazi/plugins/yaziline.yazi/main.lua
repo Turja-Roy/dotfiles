@@ -157,7 +157,7 @@ local function setup(_, options)
     end
 
     local cha = hovered.cha
-    local time = cha.mtime and cha.mtime.unix // 1 or 0
+    local time = (cha.mtime or 0) // 1
 
     return ui.Span(os.date("%Y-%m-%d %H:%M", time) .. " " .. current_separator_style.separator_open_thin .. " ")
         :fg(th.which.separator_style:fg())

@@ -163,7 +163,7 @@ spotters = [
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
 	# Video
-	{ mime = "video/*", run = "video" },
+	{ mime = "video/*", run = "video-sw" },
 	# Fallback
 	{ url = "*", run = "file" },
 ]
@@ -173,7 +173,7 @@ preloaders = [
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
 	# Video
-	{ mime = "video/*", run = "video" },
+	{ mime = "video/*", run = "video-sw" },
 	# PDF
 	{ mime = "application/pdf", run = "pdf" },
 	# Font
@@ -192,7 +192,7 @@ previewers = [
 	{ mime = "image/svg+xml", run = "svg" },
 	{ mime = "image/*", run = "image" },
 	# Video
-	{ mime = "video/*", run = "video" },
+	{ mime = "video/*", run = "video-sw" },
 	# PDF
 	{ mime = "application/pdf", run = "pdf" },
     # PowerPoint

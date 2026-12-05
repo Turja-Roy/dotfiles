@@ -13,9 +13,9 @@ hl.monitor({
 
 hl.monitor({
     output   = "eDP-1",
-    mode     = "1920x1080@60.00",
+    mode     = "2560x1600@165.00",
     position = "0x1080",
-    scale    = "1",
+    scale    = "1.33",
 })
 
 -- Horizontal orientation

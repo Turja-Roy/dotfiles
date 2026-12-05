@@ -135,8 +135,8 @@ hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd(
     "if [ $(brightnessctl --device='platform::micmute' get) == 0 ]; " ..
     "then brightnessctl --device='platform::micmute' s 1; " ..
     "else brightnessctl --device='platform::micmute' s 0; fi"),                                 { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl s 5%+"),                        { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"),                        { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -d amdgpu_bl\\* s 5%+"),                        { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -d amdgpu_bl\\* s 5%-"),                        { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
